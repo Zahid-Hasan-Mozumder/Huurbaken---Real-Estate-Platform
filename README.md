@@ -28,3 +28,9 @@ View the live Brand Identity & Design System preview at [http://localhost:3000/b
 - `npm run build` — Create a production build
 - `npm run start` — Serve the production build
 - `npm run lint` — Run ESLint
+
+---
+
+## Brand Guidelines
+
+The full interactive Huurbaken brand guidelines including SVG logo lockups, favicon previews, documented HEX color palette, typography hierarchy, and UI component tokens are available at the **`/brand`** endpoint (`https://example.com/brand`).
