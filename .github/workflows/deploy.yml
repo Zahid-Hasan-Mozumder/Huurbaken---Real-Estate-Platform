@@ -53,7 +53,6 @@ jobs:
         run: |
           rm -f .env
           touch .env
-          chmod 600 .env
           printf 'DATABASE_URL=%s\n' "$DATABASE_URL" >> .env
           printf 'ADMIN_USERNAME=%s\n' "$ADMIN_USERNAME" >> .env
           printf 'ADMIN_PASSWORD=%s\n' "$ADMIN_PASSWORD" >> .env
@@ -84,6 +83,7 @@ jobs:
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
             cd ${{ github.event.repository.name }}
+            chmod 600 .env
 
             echo 'Loading huurbaken image...'
             docker load -i huurbaken.tar.gz
