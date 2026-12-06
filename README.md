@@ -1,55 +1,55 @@
-# Huurbaken — Direct Buyer of Rented Residential Properties
+# Huurbaken
 
-Official web application for **Huurbaken**, a Dutch direct residential property buyer purchasing rented homes and multi-unit residential buildings directly from property owners.
-
----
+Web application for **Huurbaken**, a Dutch direct buyer of rented residential properties.
 
 ## Tech Stack
 
-- **Framework:** Next.js 16.5 (App Router, Turbopack, Cache Components)
-- **UI:** React 19, TypeScript (strict), Tailwind CSS v4
-- **Fonts:** `Plus Jakarta Sans` & `Inter` (self-hosted via `next/font/google`)
-
----
+- **Framework:** Next.js 16 (App Router), React 19, TypeScript
+- **Styling:** Tailwind CSS v4
+- **Database:** PostgreSQL with Prisma ORM
+- **Storage:** S3-compatible object storage (MinIO / S3)
 
 ## Getting Started
 
+1. Copy the environment template and fill in your values:
+
+```bash
+cp .env.example .env
+```
+
+2. Install dependencies, sync the database schema, and start the dev server:
+
 ```bash
 npm install
+npm run db:push
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.  
-View the live Brand Identity & Design System preview at [http://localhost:3000/brand](http://localhost:3000/brand).
-
-### Available Scripts
-
-- `npm run dev` — Start the local development server
-- `npm run build` — Create a production build
-- `npm run start` — Serve the production build
-- `npm run lint` — Run ESLint
-
----
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Brand Guidelines
 
-The full interactive Huurbaken brand guidelines including SVG logo lockups, favicon previews, documented HEX color palette, typography hierarchy, and UI component tokens are available at the **`/brand`** endpoint (`https://example.com/brand`).
+Available at `/brand` — interactive brand identity and design system reference covering SVG logo lockups, favicons/app icons, HEX color palette, typography hierarchy, and UI tokens.
 
----
+## Admin Portal
 
-## Docker Deployment (Port 3009)
+Available at `/admin` (sign in at `/admin/login` using `ADMIN_USERNAME` and `ADMIN_PASSWORD` from `.env`, backed by JWT cookies):
 
-Ensure `.env` is configured (see `.env.example`), then build and run using Docker Compose:
+- **Dashboard (`/admin`):** Overview of property inquiries and portfolio metrics.
+- **Properties (`/admin/properties`):** Search, filter, inspect submitted property details and uploaded photos, or remove entries.
 
-```bash
-docker compose up -d --build
-```
+## Scripts
 
-Or build and run the image directly:
+- `npm run dev` — Start development server
+- `npm run build` — Build for production
+- `npm run start` — Start production server
+- `npm run lint` — Run ESLint
+- `npm run db:generate` — Generate Prisma client
+- `npm run db:migrate` — Run database migrations
+- `npm run db:push` — Push schema to the database
+- `npm run db:studio` — Open Prisma Studio
 
-```bash
-docker build -t huurbaken .
-docker run -d --name huurbaken-web -p 3009:3009 --env-file .env huurbaken
-```
+## Deployment
 
-The application will be exposed on **`http://localhost:3009`**.
+- **Docker Compose:** Configure `.env` and run `docker compose up -d --build`.
+- **CI/CD:** Pushes to `main` build and deploy automatically via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) using GitHub Actions secrets.
