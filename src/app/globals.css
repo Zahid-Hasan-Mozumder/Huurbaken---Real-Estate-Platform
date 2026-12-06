@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand Primary — Deep Heritage Forest Green */
+  --hb-forest-950: #0c261d;
+  --hb-forest-900: #13382b;
+  --hb-forest-700: #245945;
+  --hb-forest-50: #eaf2ee;
+
+  /* Brand Accent — Warm Architectural Gold & Sandstone */
+  --hb-gold-600: #a9781d;
+  --hb-gold-500: #c8942e;
+  --hb-gold-400: #d9a842;
+  --hb-sand-100: #f3ece0;
+
+  /* Neutral Editorial Surfaces & Ink */
+  --hb-canvas: #faf9f5;
+  --hb-surface: #ffffff;
+  --hb-border: #e3e1d8;
+  --hb-ink-900: #161e1b;
+  --hb-ink-600: #4b5852;
+  --hb-ink-500: #5e6b65;
+
+  /* Semantic Feedback States */
+  --hb-success: #1e6b45;
+  --hb-success-bg: #eaf6f0;
+  --hb-success-border: #b8dfca;
+  --hb-error: #b42318;
+  --hb-error-bg: #fef3f2;
+  --hb-error-border: #fecdca;
+  --hb-warning: #b54708;
+  --hb-warning-bg: #fffaeb;
+  --hb-warning-border: #fedf89;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colors */
+  --color-forest-950: var(--hb-forest-950);
+  --color-forest-900: var(--hb-forest-900);
+  --color-forest-700: var(--hb-forest-700);
+  --color-forest-50: var(--hb-forest-50);
+
+  --color-gold-600: var(--hb-gold-600);
+  --color-gold-500: var(--hb-gold-500);
+  --color-gold-400: var(--hb-gold-400);
+  --color-sand-100: var(--hb-sand-100);
+
+  --color-canvas: var(--hb-canvas);
+  --color-surface: var(--hb-surface);
+  --color-border: var(--hb-border);
+  --color-ink-900: var(--hb-ink-900);
+  --color-ink-600: var(--hb-ink-600);
+  --color-ink-500: var(--hb-ink-500);
+
+  --color-success: var(--hb-success);
+  --color-success-bg: var(--hb-success-bg);
+  --color-success-border: var(--hb-success-border);
+  --color-error: var(--hb-error);
+  --color-error-bg: var(--hb-error-bg);
+  --color-error-border: var(--hb-error-border);
+  --color-warning: var(--hb-warning);
+  --color-warning-bg: var(--hb-warning-bg);
+  --color-warning-border: var(--hb-warning-border);
+
+  /* Typography */
+  --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgb(19 56 43 / 0.04), 0 8px 24px rgb(19 56 43 / 0.06);
+  --shadow-elevated: 0 4px 12px rgb(19 56 43 / 0.06), 0 20px 44px rgb(19 56 43 / 0.09);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background-color: var(--hb-canvas);
+    color: var(--hb-ink-900);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--hb-gold-500);
+    outline-offset: 2px;
+  }
 }
