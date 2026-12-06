@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { getSiteChrome } from "@/lib/i18n/chrome";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { SITE_CONTACT, SITE_ROUTES } from "@/lib/site";
 
 interface CtaBannerProps {
@@ -9,13 +13,16 @@ interface CtaBannerProps {
   secondaryLabel?: string;
 }
 
-export function CtaBanner({
-  eyebrow = "Vrijblijvend voorstel ontvangen",
-  title = "Wilt u uw verhuurde woning of pand direct en discreet verkopen?",
-  description = "Laat uw gegevens achter voor een vrijblijvende waardebepaling of bespreek uw situatie direct met ons aankoopteam in Amsterdam.",
-  primaryLabel = "Verkoop uw woning",
-  secondaryLabel = "Vraag gratis advies aan",
-}: CtaBannerProps) {
+export function CtaBanner(props: CtaBannerProps) {
+  const { locale } = useLanguage();
+  const defaults = getSiteChrome(locale).ctaBanner;
+
+  const eyebrow = props.eyebrow ?? defaults.eyebrow;
+  const title = props.title ?? defaults.title;
+  const description = props.description ?? defaults.description;
+  const primaryLabel = props.primaryLabel ?? defaults.primaryLabel;
+  const secondaryLabel = props.secondaryLabel ?? defaults.secondaryLabel;
+
   return (
     <section className="bg-sand-100 py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6">

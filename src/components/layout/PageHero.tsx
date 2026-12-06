@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { getSiteChrome } from "@/lib/i18n/chrome";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { SITE_ROUTES } from "@/lib/site";
 
 interface PageHeroProps {
@@ -14,12 +18,15 @@ export function PageHero({
   description,
   breadcrumbLabel,
 }: PageHeroProps) {
+  const { locale } = useLanguage();
+  const chrome = getSiteChrome(locale);
+
   return (
     <section className="bg-forest-900 text-canvas">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:py-22">
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-canvas/65">
           <Link href={SITE_ROUTES.home} className="transition-colors hover:text-canvas">
-            Home
+            {chrome.breadcrumbHome}
           </Link>
           <span aria-hidden="true">/</span>
           <span className="font-medium text-gold-400">{breadcrumbLabel}</span>

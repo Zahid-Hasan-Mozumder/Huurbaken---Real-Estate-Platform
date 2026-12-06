@@ -1,13 +1,16 @@
+"use client";
+
 import Link from "next/link";
 import { HuurbakenLogo } from "@/components/brand/HuurbakenLogo";
-import {
-  FOOTER_LEGAL_LINKS_NL,
-  FOOTER_NAV_LINKS_NL,
-  SITE_CONTACT,
-  SITE_ROUTES,
-} from "@/lib/site";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { getSiteChrome } from "@/lib/i18n/chrome";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { SITE_CONTACT, SITE_ROUTES } from "@/lib/site";
 
 export function Footer() {
+  const { locale } = useLanguage();
+  const { footer } = getSiteChrome(locale);
+
   return (
     <footer className="bg-forest-950 text-canvas">
       <div className="mx-auto max-w-7xl px-6 py-16">
@@ -18,16 +21,14 @@ export function Footer() {
               <HuurbakenLogo variant="light" size="md" />
             </Link>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-canvas/75">
-              Huurbaken is uw directe en betrouwbare aankooppartner voor verhuurde woningen,
-              appartementen en complete woonpanden in Nederland. Discreet, rechtstreeks uit eigen
-              vermogen en met respect voor uw huurders.
+              {footer.description}
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-4">
               <Link
                 href={SITE_ROUTES.contact}
                 className="inline-flex items-center justify-center rounded-lg bg-gold-500 px-5 py-2.5 text-sm font-semibold text-forest-950 transition-colors hover:bg-gold-400"
               >
-                Verkoop uw woning
+                {footer.primaryCta}
               </Link>
             </div>
           </div>
@@ -35,10 +36,10 @@ export function Footer() {
           {/* Navigation Column */}
           <div className="lg:col-span-3">
             <h2 className="font-display text-xs font-semibold tracking-[0.16em] text-gold-400 uppercase">
-              Navigatie
+              {footer.navHeading}
             </h2>
             <ul className="mt-4 flex flex-col gap-3">
-              {FOOTER_NAV_LINKS_NL.map((item) => (
+              {footer.navLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
@@ -54,7 +55,7 @@ export function Footer() {
           {/* Contact Column */}
           <div className="lg:col-span-4">
             <h2 className="font-display text-xs font-semibold tracking-[0.16em] text-gold-400 uppercase">
-              Direct contact
+              {footer.contactHeading}
             </h2>
             <ul className="mt-4 flex flex-col gap-3 text-sm text-canvas/80">
               <li>
@@ -100,9 +101,9 @@ export function Footer() {
               </li>
               <li className="pt-1 text-canvas/70">
                 <p>{SITE_CONTACT.addressLine1}</p>
-                <p>{SITE_CONTACT.addressLine2}</p>
+                <p>{footer.addressCountry}</p>
               </li>
-              <li className="text-xs text-canvas/60">{SITE_CONTACT.officeHoursNl}</li>
+              <li className="text-xs text-canvas/60">{footer.officeHours}</li>
             </ul>
           </div>
         </div>
@@ -110,10 +111,10 @@ export function Footer() {
         {/* Bottom Legal Bar */}
         <div className="mt-14 flex flex-col gap-4 border-t border-canvas/10 pt-8 text-xs text-canvas/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; 2026 {SITE_CONTACT.companyName} · {SITE_CONTACT.kvk} · Alle rechten voorbehouden.
+            &copy; 2026 {SITE_CONTACT.companyName} · {SITE_CONTACT.kvk} · {footer.rightsReserved}
           </p>
-          <div className="flex flex-wrap items-center gap-6">
-            {FOOTER_LEGAL_LINKS_NL.map((item) => (
+          <div className="flex flex-wrap items-center gap-5">
+            {footer.legalLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -122,6 +123,7 @@ export function Footer() {
                 {item.label}
               </Link>
             ))}
+            <LanguageSwitcher variant="dark" />
           </div>
         </div>
       </div>
