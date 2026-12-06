@@ -1,0 +1,30 @@
+# Dependencies & build output
+node_modules
+.next
+out
+build
+coverage
+prisma/generated
+
+# Version control & editor
+.git
+.gitignore
+.vscode
+.idea
+
+# Environment & secrets (never bake into image; inject at runtime)
+.env
+.env.*
+!.env.example
+
+# Logs & misc
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+README.md
+Dockerfile
+docker-compose.yml
+.dockerignore

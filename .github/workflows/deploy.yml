@@ -1,0 +1,98 @@
+name: Build and Deploy to VPS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            -t huurbaken:latest \
+            -f ./Dockerfile \
+            ./
+
+      - name: Save and Compress Image
+        run: |
+          echo "Saving huurbaken image..."
+          docker save huurbaken:latest | gzip > huurbaken.tar.gz
+          echo "Image size:"
+          du -sh huurbaken.tar.gz
+
+      - name: Create .env file
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
+          JWT_REFRESH_SECRET: ${{ secrets.JWT_REFRESH_SECRET }}
+          COOKIE_SECURE: ${{ secrets.COOKIE_SECURE }}
+          S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
+          S3_REGION: ${{ secrets.S3_REGION }}
+          S3_BUCKET: ${{ secrets.S3_BUCKET }}
+          S3_ACCESS_KEY: ${{ secrets.S3_ACCESS_KEY }}
+          S3_SECRET_KEY: ${{ secrets.S3_SECRET_KEY }}
+          S3_PUBLIC_URL: ${{ secrets.S3_PUBLIC_URL }}
+        run: |
+          rm -f .env
+          touch .env
+          chmod 600 .env
+          printf 'DATABASE_URL=%s\n' "$DATABASE_URL" >> .env
+          printf 'ADMIN_USERNAME=%s\n' "$ADMIN_USERNAME" >> .env
+          printf 'ADMIN_PASSWORD=%s\n' "$ADMIN_PASSWORD" >> .env
+          printf 'JWT_ACCESS_SECRET=%s\n' "$JWT_ACCESS_SECRET" >> .env
+          printf 'JWT_REFRESH_SECRET=%s\n' "$JWT_REFRESH_SECRET" >> .env
+          if [ -n "$COOKIE_SECURE" ]; then printf 'COOKIE_SECURE=%s\n' "$COOKIE_SECURE" >> .env; fi
+          printf 'S3_ENDPOINT=%s\n' "$S3_ENDPOINT" >> .env
+          printf 'S3_REGION=%s\n' "$S3_REGION" >> .env
+          printf 'S3_BUCKET=%s\n' "$S3_BUCKET" >> .env
+          printf 'S3_ACCESS_KEY=%s\n' "$S3_ACCESS_KEY" >> .env
+          printf 'S3_SECRET_KEY=%s\n' "$S3_SECRET_KEY" >> .env
+          if [ -n "$S3_PUBLIC_URL" ]; then printf 'S3_PUBLIC_URL=%s\n' "$S3_PUBLIC_URL" >> .env; fi
+
+      - name: Transfer Files to VPS
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: "docker-compose.yml,.env,huurbaken.tar.gz"
+          target: ${{ github.event.repository.name }}
+
+      - name: Deploy Containers on VPS
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            cd ${{ github.event.repository.name }}
+
+            echo 'Loading huurbaken image...'
+            docker load -i huurbaken.tar.gz
+
+            echo 'Restarting containers with docker compose...'
+            docker compose up -d --no-build --force-recreate --remove-orphans
+
+            echo 'Cleaning up transfer archives...'
+            rm -f huurbaken.tar.gz
+
+            echo 'Cleaning up dangling/unused docker images...'
+            docker image prune -f
+
+            echo 'Deployment successful!'

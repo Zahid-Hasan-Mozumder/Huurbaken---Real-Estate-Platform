@@ -34,3 +34,22 @@ View the live Brand Identity & Design System preview at [http://localhost:3000/b
 ## Brand Guidelines
 
 The full interactive Huurbaken brand guidelines including SVG logo lockups, favicon previews, documented HEX color palette, typography hierarchy, and UI component tokens are available at the **`/brand`** endpoint (`https://example.com/brand`).
+
+---
+
+## Docker Deployment (Port 3009)
+
+Ensure `.env` is configured (see `.env.example`), then build and run using Docker Compose:
+
+```bash
+docker compose up -d --build
+```
+
+Or build and run the image directly:
+
+```bash
+docker build -t huurbaken .
+docker run -d --name huurbaken-web -p 3009:3009 --env-file .env huurbaken
+```
+
+The application will be exposed on **`http://localhost:3009`**.
